@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #9A7A30;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    background-color: #0A0A0A;
+    color: #F5F0E8;
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0A0A0A; }
+  ::-webkit-scrollbar-thumb { background: #9A7A30; border-radius: 2px; }
+
+  ::selection { background: rgba(201,168,76,0.25); color: #F5F0E8; }
+
+  input, textarea, select {
+    background: #1A1A1A;
+    border: 1px solid rgba(201,168,76,0.25);
+    color: #F5F0E8;
+    font-family: var(--font-body);
+    transition: border-color 0.2s;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #C9A84C;
+  }
+
+  select option { background: #1A1A1A; }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gold text-black font-semibold tracking-widest uppercase text-sm px-9 py-3.5 transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5 cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-cream border border-cream/30 tracking-widest uppercase text-sm px-9 py-3.5 transition-all duration-300 hover:border-gold hover:text-gold cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-gold border border-gold/40 tracking-wider uppercase text-xs px-5 py-2 transition-all duration-300 hover:bg-gold hover:text-black cursor-pointer;
+  }
+
+  .gold-line {
+    @apply w-14 h-px bg-gold my-6;
+  }
+
+  .section-tag {
+    @apply text-gold text-xs tracking-[0.3em] uppercase mb-3 font-body;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-light text-cream;
+  }
+
+  .card-dark {
+    @apply bg-dark-2 border border-gold/10 transition-all duration-300 hover:border-gold/40;
+  }
+
+  .form-label {
+    @apply block text-gold text-[0.65rem] tracking-[0.2em] uppercase mb-2 font-body;
+  }
+
+  .form-input {
+    @apply w-full bg-dark-2 border border-gold/25 text-cream px-4 py-3 text-sm font-body focus:border-gold focus:outline-none transition-colors duration-200;
+  }
+
+  .form-select {
+    @apply w-full bg-dark-2 border border-gold/25 text-cream px-4 py-3 text-sm font-body focus:border-gold focus:outline-none transition-colors duration-200 cursor-pointer;
+  }
+
+  .status-badge {
+    @apply inline-block px-3 py-0.5 text-[0.65rem] tracking-widest uppercase border font-body;
+  }
+
+  .admin-stat-card {
+    @apply bg-dark border border-gold/15 p-6;
+  }
+}
+
+/* Animation helpers */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
